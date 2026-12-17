@@ -37,11 +37,7 @@ a:hover { border-bottom-color: var(--claret); }
 .bar .pdf:hover { background: var(--claret); color: var(--paper); }
 
 .cover { text-align: center; padding: 120px 24px 96px; background: var(--paper-deep); }
-.monogram {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 56px; height: 56px; border: 1px solid var(--claret); border-radius: 50%;
-  font-family: var(--display); font-size: 28px; color: var(--claret);
-}
+.monogram { display: inline-block; vertical-align: middle; width: 46px; height: auto; flex: none; overflow: visible; user-select: none; }
 .appellation { display: flex; align-items: center; justify-content: center; gap: 24px; color: var(--ink-soft); margin-top: 36px; }
 .appellation::before, .appellation::after { content: ""; width: 56px; height: 1px; background: var(--gold-line); }
 .cover h1 { font-family: var(--display); font-weight: 400; font-size: 60px; line-height: 1.1; margin-top: 32px; }
@@ -118,7 +114,7 @@ tr.total td { font-weight: 600; border-bottom: 1px solid var(--ink-soft); }
 </div>
 
 <header class="cover">
-  <span class="monogram" aria-hidden="true">R</span>
+  <svg class="monogram" viewBox="0 0 100 132" aria-hidden="true" focusable="false"><path d="M1.1,132 V50.0 A48.9,48.9 0 0 1 98.9,50.0 V132" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><path d="M73.96 113.41V114H66.34Q64.56 114 63.67 113.48Q62.78 112.96 61.82 111.48L50.5 93.21Q49.47 91.5 48.76 91.1Q48.06 90.69 46.28 90.69H40.81V112.82L47.24 113.41V114H29.04V113.41L35.11 112.82V64.12L29.04 63.53V62.94H47.76Q56.49 62.94 61.08 66.45Q65.67 69.97 65.67 76.63Q65.67 81.81 62.86 85.14Q60.05 88.47 54.72 89.73H54.79L68.33 110.89Q69.3 112.37 70.22 112.89Q71.15 113.41 72.92 113.41ZM40.81 63.83V89.58H47.54Q53.46 89.58 56.31 86.44Q59.16 83.29 59.16 76.78Q59.16 70.19 56.27 67.01Q53.39 63.83 47.54 63.83Z" fill="currentColor"/></svg>
   <div class="appellation"><span class="caps">Founding pack · October 2026</span></div>
   <h1>Refuge</h1>
   <p class="lead">A self-sufficient private estate near Saint-Émilion, owned by 26 founding families. Somewhere to disconnect, among people who want the same things you do.</p>
