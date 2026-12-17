@@ -218,19 +218,7 @@ h2 em, .statement em { font-family: var(--body); font-style: italic; font-weight
   background: linear-gradient(180deg, rgba(28, 26, 23, 0.32) 0%, rgba(28, 26, 23, 0.18) 45%, rgba(28, 26, 23, 0.42) 100%);
 }
 .hero-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
-.monogram {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  font-family: var(--display);
-  font-size: 25px;
-  line-height: 1;
-  user-select: none;
-}
+.monogram { display: inline-block; vertical-align: middle; width: 46px; height: auto; flex: none; overflow: visible; user-select: none; }
 .hero .eyebrow { display: flex; align-items: center; gap: 20px; margin-top: clamp(14px, 3.4vh, 36px); color: var(--paper-deep); }
 .hero .eyebrow::before, .hero .eyebrow::after { content: ""; width: 48px; height: 1px; background: rgba(247, 244, 238, 0.6); }
 .hero h1 {
@@ -742,7 +730,7 @@ html.motion .mask.in { clip-path: inset(0 0 0 0); }
     </div>
     <div class="hero-after" aria-hidden="true"><p>Somewhere to disconnect.</p></div>
     <div class="hero-content">
-      <span class="monogram hero-seq s1" aria-hidden="true">R</span>
+      <svg class="monogram hero-seq s1" viewBox="0 0 100 132" aria-hidden="true" focusable="false"><path d="M1.1,132 V50.0 A48.9,48.9 0 0 1 98.9,50.0 V132" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><path d="M73.96 113.41V114H66.34Q64.56 114 63.67 113.48Q62.78 112.96 61.82 111.48L50.5 93.21Q49.47 91.5 48.76 91.1Q48.06 90.69 46.28 90.69H40.81V112.82L47.24 113.41V114H29.04V113.41L35.11 112.82V64.12L29.04 63.53V62.94H47.76Q56.49 62.94 61.08 66.45Q65.67 69.97 65.67 76.63Q65.67 81.81 62.86 85.14Q60.05 88.47 54.72 89.73H54.79L68.33 110.89Q69.3 112.37 70.22 112.89Q71.15 113.41 72.92 113.41ZM40.81 63.83V89.58H47.54Q53.46 89.58 56.31 86.44Q59.16 83.29 59.16 76.78Q59.16 70.19 56.27 67.01Q53.39 63.83 47.54 63.83Z" fill="currentColor"/></svg>
       <div class="eyebrow hero-seq s2"><span class="caps">Near Saint-Émilion · Bordeaux · Opening 2027</span></div>
       <h1 id="hero-title">The next 20 years don&rsquo;t have to look like the last&nbsp;10.</h1>
       <p class="hero-line hero-seq s4">A self-sufficient private estate on Bordeaux&rsquo;s Right Bank, owned by 26 founding families. Somewhere to disconnect, among people who want the same things you&nbsp;do.</p>
@@ -1032,7 +1020,7 @@ html.motion .mask.in { clip-path: inset(0 0 0 0); }
         <p class="form-error" id="form-error" hidden>This didn&rsquo;t send. <a id="form-error-mail" href="mailto:hello@refuge.club">Send it by email instead</a> &mdash; your details are already filled in.</p>
       </form>
       <div class="confirmation" id="confirmation" role="status" hidden>
-        <span class="monogram" aria-hidden="true">R</span>
+        <svg class="monogram" viewBox="0 0 100 132" aria-hidden="true" focusable="false"><path d="M1.1,132 V50.0 A48.9,48.9 0 0 1 98.9,50.0 V132" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><path d="M73.96 113.41V114H66.34Q64.56 114 63.67 113.48Q62.78 112.96 61.82 111.48L50.5 93.21Q49.47 91.5 48.76 91.1Q48.06 90.69 46.28 90.69H40.81V112.82L47.24 113.41V114H29.04V113.41L35.11 112.82V64.12L29.04 63.53V62.94H47.76Q56.49 62.94 61.08 66.45Q65.67 69.97 65.67 76.63Q65.67 81.81 62.86 85.14Q60.05 88.47 54.72 89.73H54.79L68.33 110.89Q69.3 112.37 70.22 112.89Q71.15 113.41 72.92 113.41ZM40.81 63.83V89.58H47.54Q53.46 89.58 56.31 86.44Q59.16 83.29 59.16 76.78Q59.16 70.19 56.27 67.01Q53.39 63.83 47.54 63.83Z" fill="currentColor"/></svg>
         <h3 class="confirm-title" id="confirm-title">Your founding pack is ready.</h3>
         <div class="confirm-actions">
           <a class="btn btn-solid" href="/founding-pack/" target="_blank" rel="noopener">Read the founding pack <span class="arrow" aria-hidden="true">&rarr;</span></a>

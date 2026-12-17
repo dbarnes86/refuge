@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refuge — The Founding Circle</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Private. By invitation.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#15130F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+<style>
+:root {
+  --paper: #F7F4EE;
+  --paper-deep: #EFEAE0;
+  --ink: #1C1A17;
+  --ink-soft: #5C564D;
+  --claret: #5E1A24;
+  --gold: #A98E5B;
+  --gold-soft: rgba(169, 142, 91, 0.45);
+  --night: #15130F;
+  --display: 'Libre Caslon Display', Georgia, 'Times New Roman', serif;
+  --body: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --gutter: clamp(20px, 5vw, 72px);
+  --radius: clamp(14px, 2vw, 28px);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 20px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--claret); color: var(--paper); }
+:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
+
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
+.narrow { max-width: 760px; margin: 0 auto; padding: 0 var(--gutter); }
+section { padding: clamp(88px, 14vw, 190px) 0; }
+.caps { font-weight: 500; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; }
+.eyebrow { display: block; color: var(--claret); margin-bottom: 28px; }
+.dark .eyebrow { color: var(--gold); }
+h1, h2, .big { font-family: var(--display); font-weight: 400; letter-spacing: -0.015em; text-wrap: balance; }
+h2 { font-size: clamp(40px, 6vw, 88px); line-height: 1.02; }
+h2 em, h1 em, .big em { font-family: var(--body); font-style: italic; letter-spacing: -0.02em; }
+.lede { font-size: clamp(21px, 2vw, 26px); line-height: 1.5; color: var(--ink-soft); max-width: 34em; margin-top: 32px; text-wrap: pretty; }
+.dark { background: var(--night); color: var(--paper); }
+.dark .lede { color: rgba(247, 244, 238, 0.68); }
+.center { text-align: center; }
+.center .lede { margin-left: auto; margin-right: auto; }
+
+/* Reveal */
+html.motion .rv { opacity: 0; transform: translateY(28px); transition: opacity 1100ms var(--ease), transform 1100ms var(--ease); transition-delay: calc(var(--d, 0) * 90ms); }
+html.motion .rv.in { opacity: 1; transform: none; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 14px;
+  font-weight: 500; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase;
+  border: 1px solid currentColor; border-radius: 999px; padding: 19px 34px;
+  transition: background 400ms var(--ease), color 400ms var(--ease), border-color 400ms var(--ease);
+}
+.btn .arrow { transition: transform 400ms var(--ease); }
+.btn:hover .arrow { transform: translateX(5px); }
+.btn-light { color: var(--paper); }
+.btn-light:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+
+/* Nav */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px var(--gutter); color: var(--paper);
+  transition: background 400ms ease, color 400ms ease, padding 400ms var(--ease);
+}
+.nav.scrolled {
+  background: rgba(247, 244, 238, 0.82); color: var(--ink);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
+  padding-top: 14px; padding-bottom: 14px;
+}
+.nav-word { font-family: var(--display); font-size: 21px; letter-spacing: 0.14em; }
+.nav-right { display: flex; align-items: center; gap: 26px; }
+.nav-cta { border: 1px solid currentColor; border-radius: 999px; padding: 9px 18px; transition: background 300ms ease, color 300ms ease, border-color 300ms ease; }
+.nav-cta:hover { background: var(--claret); border-color: var(--claret); color: var(--paper); }
+@media (max-width: 640px) { .nav-note { display: none; } }
+
+/* Hero */
+.hero {
+  position: relative; min-height: 100vh; min-height: 100svh; padding: 120px 24px 110px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; color: var(--paper); overflow: hidden;
+  background: var(--night) url('../assets/hero-poster.jpg') center / cover no-repeat;
+}
+.hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(21,19,15,0.42) 0%, rgba(21,19,15,0.16) 45%, rgba(21,19,15,0.6) 100%); }
+.hero > * { position: relative; z-index: 2; }
+.hero > video { z-index: 0; }
+.monogram { display: inline-block; vertical-align: middle; width: 46px; height: auto; flex: none; overflow: visible; user-select: none; }
+.hero .caps { margin-top: 30px; color: var(--paper-deep); }
+.hero h1 { font-size: clamp(46px, min(8.4vw, 12vh), 128px); line-height: 0.98; margin-top: 26px; }
+.hero p { font-size: clamp(19px, 1.8vw, 24px); max-width: 30em; margin-top: 28px; color: var(--paper-deep); text-wrap: balance; }
+.cue { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--paper-deep); }
+.cue i { display: block; width: 1px; height: 44px; background: rgba(247,244,238,0.35); position: relative; overflow: hidden; }
+.cue i::after { content: ""; position: absolute; inset: 0; background: var(--paper); animation: cue 2.4s var(--ease) infinite; }
+@keyframes cue { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(100%); } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero > *:not(video) { animation: rise 1300ms var(--ease) both; }
+  .hero h1 { animation-delay: 200ms !important; }
+  .hero p { animation-delay: 420ms !important; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+.cue { animation: none !important; }
+
+/* Statement */
+.statement .big { font-size: clamp(44px, 7.4vw, 116px); line-height: 1; max-width: 12em; margin: 0 auto; }
+.statement .lede + .lede { margin-top: 20px; }
+
+/* Weekend strip */
+.weekend { padding-top: 0; }
+.strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(10px, 1.4vw, 20px); margin-top: clamp(44px, 6vw, 80px); }
+.strip figure { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 3 / 4; background: var(--paper-deep); }
+.strip img { width: 100%; height: 100%; object-fit: cover; transition: transform 1600ms var(--ease); }
+.strip figure:hover img { transform: scale(1.04); }
+.strip figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 70px 22px 22px; color: var(--paper); background: linear-gradient(180deg, transparent, rgba(21,19,15,0.78)); }
+.strip figcaption .caps { display: block; color: var(--paper-deep); margin-bottom: 6px; font-size: 11px; }
+.strip figcaption span:last-child { font-family: var(--display); font-size: clamp(20px, 1.8vw, 26px); line-height: 1.15; display: block; }
+@media (max-width: 860px) {
+  .strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-left: calc(var(--gutter) * -1); margin-right: calc(var(--gutter) * -1); padding: 0 var(--gutter); scrollbar-width: none; }
+  .strip::-webkit-scrollbar { display: none; }
+  .strip figure { flex: 0 0 72%; scroll-snap-align: center; }
+}
+
+/* Land */
+.land { background: var(--paper-deep); }
+.plate { margin-top: clamp(44px, 6vw, 80px); border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 8; background: var(--paper); }
+.plate img { width: 100%; height: 100%; object-fit: cover; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: clamp(44px, 6vw, 72px); border-top: 1px solid var(--gold-soft); }
+.stat { padding: 30px 24px 0 0; }
+.stat + .stat { padding-left: 24px; border-left: 1px solid var(--gold-soft); }
+.stat b { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(44px, 5.4vw, 80px); line-height: 1; letter-spacing: -0.02em; }
+.stat b small { font-size: 0.42em; letter-spacing: 0; margin-left: 4px; }
+.stat > span { display: block; margin-top: 12px; color: var(--ink-soft); font-size: 18px; line-height: 1.4; }
+.dark .stat > span { color: rgba(247,244,238,0.62); }
+.dark .stats { border-top-color: rgba(169,142,91,0.4); }
+.dark .stat + .stat { border-left-color: rgba(169,142,91,0.4); }
+.fine { margin-top: 36px; color: var(--ink-soft); font-size: 17px; max-width: 46em; }
+.dark .fine { color: rgba(247,244,238,0.55); }
+@media (max-width: 860px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat { padding: 26px 16px 26px 0; }
+  .stat + .stat { padding-left: 16px; }
+  .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--gold-soft); }
+  .dark .stat:nth-child(n+3) { border-top-color: rgba(169,142,91,0.4); }
+  .plate { aspect-ratio: 4 / 3; }
+}
+
+/* Two sides */
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.6vw, 24px); margin-top: clamp(44px, 6vw, 80px); }
+.side { position: relative; border-radius: var(--radius); overflow: hidden; min-height: clamp(480px, 62vw, 780px); display: flex; flex-direction: column; justify-content: flex-end; color: var(--paper); background: var(--night); }
+.side img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1800ms var(--ease); }
+.side:hover img { transform: scale(1.03); }
+.side::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(21,19,15,0.05) 30%, rgba(21,19,15,0.86) 100%); }
+.side > div { position: relative; z-index: 2; padding: clamp(24px, 3.2vw, 44px); }
+.side .tag { display: inline-block; border: 1px solid rgba(247,244,238,0.6); border-radius: 999px; padding: 6px 14px; font-size: 11px; }
+.side h3 { font-family: var(--display); font-weight: 400; font-size: clamp(38px, 4.4vw, 64px); line-height: 1; margin: 18px 0 14px; }
+.side p { color: var(--paper-deep); max-width: 26em; font-size: 19px; }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: clamp(48px, 6vw, 80px); }
+.trio h4, .guards h4 { font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1.15; margin-bottom: 10px; }
+.trio p, .guards p { color: var(--ink-soft); font-size: 18px; }
+@media (max-width: 860px) { .sides, .trio { grid-template-columns: 1fr; } .side { min-height: 520px; } }
+
+/* Offer */
+.toggle { display: inline-flex; margin-top: 44px; padding: 5px; border-radius: 999px; background: rgba(247,244,238,0.08); border: 1px solid rgba(247,244,238,0.14); }
+.toggle button { font: inherit; font-size: 16px; color: rgba(247,244,238,0.7); background: none; border: 0; border-radius: 999px; padding: 12px 26px; cursor: pointer; transition: background 400ms var(--ease), color 400ms var(--ease); }
+.toggle button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
+.price { font-family: var(--display); font-size: clamp(72px, 13vw, 200px); line-height: 1; letter-spacing: -0.03em; margin-top: 40px; }
+.offer .stats { text-align: left; }
+.offer .stat b { color: var(--paper); }
+.offer .plus { margin-top: 44px; font-size: clamp(22px, 2.2vw, 30px); font-family: var(--display); }
+.offer .plus em { color: var(--gold); font-family: var(--body); }
+[data-unit="full"] .h, [data-unit="half"] .f { display: none; }
+
+/* Ownership */
+.bar { display: flex; height: clamp(84px, 11vw, 150px); border-radius: var(--radius); overflow: hidden; margin-top: clamp(44px, 6vw, 72px); font-family: var(--display); }
+.bar div { display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(14px, 2vw, 26px); line-height: 1; }
+.bar .a { flex: 30; background: var(--claret); color: var(--paper); }
+.bar .b { flex: 70; background: var(--ink); color: var(--paper); }
+.bar b { font-weight: 400; font-size: clamp(30px, 4.4vw, 64px); }
+.bar span { font-family: var(--body); font-size: clamp(13px, 1.3vw, 17px); margin-top: 6px; opacity: 0.8; }
+.guards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 56px) clamp(24px, 4vw, 56px); margin-top: clamp(48px, 6vw, 88px); }
+.guards > div { border-top: 1px solid var(--gold-soft); padding-top: 22px; }
+@media (max-width: 860px) { .guards { grid-template-columns: 1fr; } }
+
+/* Money */
+.money { background: var(--paper-deep); }
+.stages { display: flex; gap: 6px; margin-top: clamp(44px, 6vw, 72px); }
+.stage { border-radius: 16px; padding: clamp(18px, 2.2vw, 28px); min-height: clamp(150px, 16vw, 210px); display: flex; flex-direction: column; justify-content: space-between; }
+.stage.one { flex: 1.4; background: var(--claret); color: var(--paper); }
+.stage.two { flex: 6; border: 1px solid var(--gold); }
+.stage b { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 4vw, 56px); line-height: 1; }
+.stage span { font-size: 17px; line-height: 1.35; }
+.stage.two span { color: var(--ink-soft); max-width: 30em; }
+.ledger { margin-top: clamp(48px, 6vw, 80px); max-width: 760px; }
+.ledger h3 { font-family: var(--display); font-weight: 400; font-size: 30px; margin-bottom: 14px; }
+.ledger li { list-style: none; display: flex; justify-content: space-between; gap: 24px; padding: 15px 0; border-bottom: 1px solid var(--gold-soft); font-size: 19px; }
+.ledger li span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ledger li.total { border-bottom: 1px solid var(--ink); font-weight: 600; }
+@media (max-width: 700px) { .stages { flex-direction: column; } .stage { min-height: 0; gap: 26px; } }
+
+/* Timeline */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(28px, 3vw, 48px) clamp(20px, 3vw, 44px); margin-top: clamp(44px, 6vw, 80px); counter-reset: s; }
+.step { border-top: 1px solid var(--ink); padding-top: 20px; position: relative; }
+.step::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--claret); }
+.step .caps { color: var(--claret); display: block; margin-bottom: 10px; }
+.step p { font-size: 19px; line-height: 1.4; }
+@media (max-width: 860px) { .steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+
+/* Risks */
+.risks details { border-bottom: 1px solid var(--gold-soft); }
+.risks details:first-of-type { border-top: 1px solid var(--gold-soft); margin-top: clamp(40px, 5vw, 64px); }
+.risks summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 26px 0; font-family: var(--display); font-size: clamp(22px, 2.2vw, 30px); line-height: 1.2; }
+.risks summary::-webkit-details-marker { display: none; }
+.risks summary::after { content: "+"; font-family: var(--body); font-size: 30px; color: var(--claret); transition: transform 400ms var(--ease); }
+.risks details[open] summary::after { transform: rotate(45deg); }
+.risks details p { padding: 0 0 28px; color: var(--ink-soft); max-width: 40em; }
+
+/* Close */
+.close { position: relative; min-height: 92vh; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--paper); overflow: hidden; background: var(--night); }
+.close img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.close::after { content: ""; position: absolute; inset: 0; background: rgba(21,19,15,0.62); }
+.close .narrow { position: relative; z-index: 2; }
+.close h2 { font-size: clamp(40px, 6.4vw, 96px); }
+.close p { margin: 28px auto 44px; font-size: clamp(20px, 2vw, 25px); color: var(--paper-deep); max-width: 26em; }
+.close .sign { margin: 30px 0 0; font-size: 17px; font-style: italic; }
+
+footer { background: var(--night); color: rgba(247,244,238,0.5); padding: 44px 0 64px; font-size: 15px; line-height: 1.55; }
+footer p + p { margin-top: 10px; }
+
+.draft { position: fixed; left: 16px; bottom: 16px; z-index: 50; background: var(--claret); color: var(--paper); border-radius: 999px; padding: 9px 16px; font-size: 13px; box-shadow: 0 6px 24px rgba(21,19,15,0.3); }
+</style>
+</head>
+<body>
+
+<div class="draft">Draft · not checked by a lawyer · do not send</div>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="nav-word" href="/">REFUGE</a>
+  <div class="nav-right">
+    <span class="caps nav-note">Private · by invitation</span>
+    <a class="caps nav-cta" href="#call">Arrange a call</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <video autoplay muted loop playsinline preload="auto" poster="../assets/hero-poster.jpg" tabindex="-1" aria-hidden="true">
+    <source src="../assets/hero-loop.mp4" type="video/mp4">
+  </video>
+  <svg class="monogram" viewBox="0 0 100 132" aria-hidden="true" focusable="false"><path d="M1.1,132 V50.0 A48.9,48.9 0 0 1 98.9,50.0 V132" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><path d="M73.96 113.41V114H66.34Q64.56 114 63.67 113.48Q62.78 112.96 61.82 111.48L50.5 93.21Q49.47 91.5 48.76 91.1Q48.06 90.69 46.28 90.69H40.81V112.82L47.24 113.41V114H29.04V113.41L35.11 112.82V64.12L29.04 63.53V62.94H47.76Q56.49 62.94 61.08 66.45Q65.67 69.97 65.67 76.63Q65.67 81.81 62.86 85.14Q60.05 88.47 54.72 89.73H54.79L68.33 110.89Q69.3 112.37 70.22 112.89Q71.15 113.41 72.92 113.41ZM40.81 63.83V89.58H47.54Q53.46 89.58 56.31 86.44Q59.16 83.29 59.16 76.78Q59.16 70.19 56.27 67.01Q53.39 63.83 47.54 63.83Z" fill="currentColor"/></svg>
+  <span class="caps">The founding circle</span>
+  <h1>Ten backers.<br><em>Twenty-one hectares.</em></h1>
+  <p>A private estate on Bordeaux&rsquo;s Right Bank, for the days you need the world to stop.</p>
+  <div class="cue" aria-hidden="true"><span class="caps">Scroll</span><i></i></div>
+</header>
+
+<main>
+
+<section class="statement center">
+  <div class="wrap">
+    <span class="caps eyebrow rv">The idea</span>
+    <p class="big rv">The best place in France to do nothing <em>well.</em></p>
+    <p class="lede rv">Most of us have built lives that never switch off. Refuge is the answer we want for our own family: the phone in a drawer, dinner at a long table, and no plan for tomorrow but the woods.</p>
+    <p class="lede rv">We have found the land. Now we are forming the small circle that buys it.</p>
+  </div>
+</section>
+
+<section class="weekend">
+  <div class="wrap">
+    <span class="caps eyebrow rv">Picture it</span>
+    <h2 class="rv">A weekend in <em>September.</em></h2>
+    <p class="lede rv">You land at Bordeaux and are through the gate within the hour. There is no signal past the second bend in the track.</p>
+    <div class="strip">
+      <figure class="rv" style="--d:0"><img src="../assets/day-morning.jpg" alt="Coffee on a stone terrace in morning mist" loading="lazy"><figcaption><span class="caps">Morning</span><span>Coffee, and nothing booked.</span></figcaption></figure>
+      <figure class="rv" style="--d:1"><img src="../assets/day-midday.jpg" alt="A child running between rows of fruit trees" loading="lazy"><figcaption><span class="caps">Midday</span><span>The children are already gone.</span></figcaption></figure>
+      <figure class="rv" style="--d:2"><img src="../assets/day-evening.jpg" alt="A long candlelit table under stone arches" loading="lazy"><figcaption><span class="caps">Eight o&rsquo;clock</span><span>The long table.</span></figcaption></figure>
+      <figure class="rv" style="--d:3"><img src="../assets/day-night.jpg" alt="A stone house under a sky full of stars" loading="lazy"><figcaption><span class="caps">Later</span><span>Nobody asks what you do.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="land">
+  <div class="wrap">
+    <span class="caps eyebrow rv">The land</span>
+    <h2 class="rv">Found. <em>And for sale today.</em></h2>
+    <p class="lede rv">Two stone houses from around 1900, a wine store, a stable and a barn, in a clearing with woodland in every direction.</p>
+    <div class="plate rv"><img src="../assets/estate-river.jpg" alt="A river valley on Bordeaux's Right Bank in early mist" loading="lazy"></div>
+    <div class="stats">
+      <div class="stat rv" style="--d:0"><b>21<small>ha</small></b><span>in one holding, 20 of them managed woodland</span></div>
+      <div class="stat rv" style="--d:1"><b>2</b><span>stone houses, with services connected and fibre available</span></div>
+      <div class="stat rv" style="--d:2"><b>750<small>m²</small></b><span>of buildings to restore, including a 250 m² barn</span></div>
+      <div class="stat rv" style="--d:3"><b>&lt;1<small>hr</small></b><span>from Bordeaux airport, minutes from Libourne</span></div>
+    </div>
+    <p class="fine rv">Everything needs restoring. The exact location is shared with backers once our offer is accepted.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="caps eyebrow rv">What it becomes</span>
+    <h2 class="rv">One estate. <em>Two sides.</em></h2>
+    <p class="lede rv">Far enough apart to stay out of each other&rsquo;s way. Caroline Barnes runs both.</p>
+    <div class="sides">
+      <article class="side rv" style="--d:0">
+        <img src="../assets/estate-terrace.jpg" alt="A stone house and terrace laid for dinner at dusk" loading="lazy">
+        <div>
+          <span class="caps tag">Opens first</span>
+          <h3>The houses</h3>
+          <p>Restored, and taken by one group at a time: a family gathering, a team that needs to think, a celebration. Yours whenever no group is in.</p>
+        </div>
+      </article>
+      <article class="side rv" style="--d:1">
+        <img src="../assets/estate-lodges.jpg" alt="Timber lodges at first light" loading="lazy">
+        <div>
+          <span class="caps tag">Needs permits</span>
+          <h3>The woods</h3>
+          <p>Eco-lodges among the trees, for backers and members only. Your own door, and nobody else&rsquo;s programme.</p>
+        </div>
+      </article>
+    </div>
+    <div class="trio">
+      <div class="rv" style="--d:0"><h4>It looks after itself.</h4><p>Solar and storage, a well, wood heat, a kitchen garden and an orchard.</p></div>
+      <div class="rv" style="--d:1"><h4>It is run for you.</h4><p>Staffed, stocked and ready when you arrive. The Barnes family lives on the estate, in a home they pay for themselves.</p></div>
+      <div class="rv" style="--d:2"><h4>It is not a commune.</h4><p>Nor a hotel or a resort. You come and go as you please.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="offer dark center" id="offer" data-unit="half">
+  <div class="wrap">
+    <span class="caps eyebrow rv">The offer</span>
+    <h2 class="rv">What a backer <em>gets.</em></h2>
+    <p class="lede rv">Think of a winery syndicate. A small circle funds the estate, the founders build and run it, and the circle is looked after in return.</p>
+    <div class="toggle rv" role="group" aria-label="Choose a unit">
+      <button type="button" data-set="half" aria-pressed="true">Half unit</button>
+      <button type="button" data-set="full" aria-pressed="false">Full unit</button>
+    </div>
+    <div class="price rv" aria-live="polite"><span class="h">€50,000</span><span class="f">€100,000</span></div>
+    <div class="stats">
+      <div class="stat rv" style="--d:0"><b><span class="h">14</span><span class="f">28</span></b><span>free nights a year, for as long as you hold your shares</span></div>
+      <div class="stat rv" style="--d:1"><b>10<small>%</small></b><span>of all revenue, shared across the circle until you are repaid in full</span></div>
+      <div class="stat rv" style="--d:2"><b><span class="h">3</span><span class="f">6</span><small>%</small></b><span>of the company, with dividends after that</span></div>
+      <div class="stat rv" style="--d:3"><b>€0</b><span>annual fee, ever</span></div>
+    </div>
+    <p class="plus rv">And the houses, free, <em>whenever no group is in.</em></p>
+    <p class="fine rv" style="margin-left:auto;margin-right:auto">Ten half units in all: €500,000 for 30% of the company. Until the lodges are built, your nights are in the restored houses. Food and housekeeping are charged at cost. The revenue share depends on the estate earning revenue, and no return is guaranteed.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="caps eyebrow rv">Who owns what</span>
+    <h2 class="rv">You are repaid <em>first.</em></h2>
+    <p class="lede rv">One French company owns the estate and runs it. Dan and Caroline Barnes hold the majority, earned over four years. If it is ever sold, the circle gets its money back before they get anything.</p>
+    <div class="bar rv" role="img" aria-label="The circle holds 30 percent. The founders hold 70 percent.">
+      <div class="a"><b>30%</b><span>The circle</span></div>
+      <div class="b"><b>70%</b><span>Dan and Caroline Barnes</span></div>
+    </div>
+    <div class="guards">
+      <div class="rv" style="--d:0"><h4>Money back first</h4><p>On any sale, the circle receives its €500,000, or its 30% if that is worth more.</p></div>
+      <div class="rv" style="--d:1"><h4>No debt on the land</h4><p>Not without the consent of a majority of the circle.</p></div>
+      <div class="rv" style="--d:2"><h4>No quiet deals</h4><p>Anything between the founders and the company needs your consent, including their salary and the plot for their house.</p></div>
+      <div class="rv" style="--d:0"><h4>A way out</h4><p>If the houses are not open within 30 months, a majority of the circle can require a sale.</p></div>
+      <div class="rv" style="--d:1"><h4>No dilution by members</h4><p>Members who join later pay to belong. They hold no shares.</p></div>
+      <div class="rv" style="--d:2"><h4>Open books</h4><p>Accounts to every backer, every quarter.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="money">
+  <div class="wrap">
+    <span class="caps eyebrow rv">The money</span>
+    <h2 class="rv">€3.5 million to build. <em>You fund the first half million.</em></h2>
+    <p class="lede rv">Your money buys the estate outright. The rest follows from members, a bank loan and what the houses earn.</p>
+    <div class="stages rv">
+      <div class="stage one"><span class="caps">Stage one · 2027</span><div><b>€0.5M</b><br><span>The circle</span></div></div>
+      <div class="stage two"><span class="caps">Stage two · 2027 to 2029</span><div><b>about €3.0M</b><br><span>The houses and barn fully restored, about twelve lodges, and the estate&rsquo;s own power, water and food. An estimate until the architect has costed it.</span></div></div>
+    </div>
+    <div class="ledger rv">
+      <h3>Where stage one goes</h3>
+      <ul>
+        <li><span>The estate, agent&rsquo;s fee included</span><span>€242,200</span></li>
+        <li><span>Notaire fees and transfer taxes</span><span>€18,400</span></li>
+        <li><span>First works: roofs, structure, services</span><span>€150,000</span></li>
+        <li><span>Surveys, architect and planning</span><span>€30,000</span></li>
+        <li><span>Eighteen months of running costs</span><span>€25,000</span></li>
+        <li><span>Company, legal and accounting</span><span>€15,000</span></li>
+        <li><span>Reserve</span><span>€19,400</span></li>
+        <li class="total"><span>Total</span><span>€500,000</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="caps eyebrow rv">The timeline</span>
+    <h2 class="rv">From first call <em>to first weekend.</em></h2>
+    <p class="lede rv">No money moves until the company exists and the conditions of the purchase are met. If it does not complete, every euro is returned.</p>
+    <div class="steps">
+      <div class="step rv" style="--d:0"><span class="caps">January 2027</span><p>Preliminary contract signed. A call with Dan, then the documents.</p></div>
+      <div class="step rv" style="--d:1"><span class="caps">Mid-February</span><p>You sign a letter of intent. It binds nobody.</p></div>
+      <div class="step rv" style="--d:2"><span class="caps">Late February</span><p>The company is registered. Funds sit in a blocked account at the notaire.</p></div>
+      <div class="step rv" style="--d:3"><span class="caps">March</span><p>Planning certificate, surveys and legal checks.</p></div>
+      <div class="step rv" style="--d:0"><span class="caps">April 2027</span><p>Completion. The company owns the estate.</p></div>
+      <div class="step rv" style="--d:1"><span class="caps">Summer 2027</span><p>First works, and the circle&rsquo;s first weekend on the land.</p></div>
+      <div class="step rv" style="--d:2"><span class="caps">Late 2027</span><p>The houses open to their first groups.</p></div>
+      <div class="step rv" style="--d:3"><span class="caps">2028 to 2029</span><p>Permits, members and the first lodges.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="risks" style="padding-top:0">
+  <div class="narrow">
+    <span class="caps eyebrow rv">The risks</span>
+    <h2 class="rv">Hear them <em>from us.</em></h2>
+    <details class="rv"><summary>Planning may not allow lodges in the woodland</summary><p>Our offer is conditional on a planning certificate. If lodges among the trees are refused, your nights are honoured in the restored houses, on dates held back from group bookings.</p></details>
+    <details class="rv"><summary>Part of the estate lies near water</summary><p>Flood zoning is checked parcel by parcel before any offer. We do not buy if the houses sit where restoring them is barred.</p></details>
+    <details class="rv"><summary>The buildings may need more work than expected</summary><p>Full surveys before we sign, and €150,000 set aside for first works.</p></details>
+    <details class="rv"><summary>The houses may earn less, or later, than planned</summary><p>The revenue share is a share of what is actually earned. The land is owned with no debt, so nothing forces a sale.</p></details>
+    <details class="rv"><summary>The founders hold the majority</summary><p>You are repaid first on any sale. Debt on the land, and any deal between the founders and the company, need the circle&rsquo;s consent.</p></details>
+    <details class="rv"><summary>You may want to leave</summary><p>You can sell your shares to another backer, the founders or an approved buyer. There is no guaranteed buyer.</p></details>
+    <p class="fine rv">No return is guaranteed. You are backing a place and a business that do not yet exist, with the land behind them.</p>
+  </div>
+</section>
+
+</main>
+
+<section class="close" id="call">
+  <img src="../assets/day-evening.jpg" alt="" loading="lazy">
+  <div class="narrow">
+    <h2 class="rv">The land is there <em>today.</em></h2>
+    <p class="rv">The rest is ours to build, and we would like to build it with you. It starts with thirty minutes on the phone.</p>
+    <a class="btn btn-light rv" href="mailto:hello@refuge.club?subject=Refuge%20%E2%80%94%20the%20founding%20circle">Arrange a call <span class="arrow">→</span></a>
+    <p class="sign rv">Dan Barnes, founder · hello@refuge.club</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>The film and images on this page illustrate the plan. They are not photographs of the estate, which is unrestored.</p>
+    <p>Private and confidential, sent by invitation to people known to the founder. This page describes a project in preparation. It is not a public offer. Any investment is made only on the final legal documents, and every figure here is an estimate.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nav = document.getElementById('nav');
+  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > window.innerHeight * 0.7); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if (!reduce && 'IntersectionObserver' in window) {
+    root.classList.add('motion');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
+  }
+
+  var offer = document.getElementById('offer');
+  offer.querySelectorAll('.toggle button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      offer.setAttribute('data-unit', b.getAttribute('data-set'));
+      offer.querySelectorAll('.toggle button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
