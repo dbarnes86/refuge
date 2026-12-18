@@ -104,6 +104,7 @@ function packEmail(first, env) {
 <tr><td align="center" style="padding:48px 20px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;">
 <tr><td align="center" style="padding-bottom:36px;border-bottom:1px solid #A98E5B;">
+  <img src="https://refuge.club/assets/email-mark.png" width="46" height="61" alt="" style="display:block;margin:0 auto 18px;border:0;outline:none;">
   <div style="font-family:${serif};font-size:22px;letter-spacing:0.12em;color:#1C1A17;">REFUGE</div>
   <div style="font-family:${serif};font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:#5C564D;margin-top:10px;">Near Saint-Émilion · Bordeaux</div>
 </td></tr>
